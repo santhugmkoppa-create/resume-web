@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Santhosh GM</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="data.js" defer></script>
+    <script src="dashboard.js" defer></script>
+</head>
+<body class="login-body">
+
+    <form id="login-form" class="login-card">
+        <a href="index.html" class="back-link">← Back to Website</a>
+        <p class="eyebrow">ADMINISTRATION</p>
+        <h1>Welcome Back</h1>
+        <p>Sign in to manage your portfolio.</p>
+
+        <label>Username</label>
+        <input type="text" id="username" required placeholder="Enter username">
+
+        <label>Password</label>
+        <input type="password" id="password" required placeholder="Enter password">
+
+        <button type="submit" class="btn full-btn">Login to Dashboard</button>
+        <p id="login-error" class="error-message" aria-live="polite"></p>
+
+        <small>Demo: admin / admin123</small>
+    </form>
+
+</body>
+</html>

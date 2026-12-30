@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Dashboard | Santhosh GM</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="data.js" defer></script>
+    <script src="dashboard.js" defer></script>
+</head>
+<body class="dashboard-body">
+
+    <header class="dashboard-header">
+        <a href="index.html" class="logo">SANTHOSH <span>GM</span></a>
+        <div>
+            <a href="index.html" class="dashboard-view">View Website</a>
+            <button id="logout-btn" class="btn logout-btn">Logout</button>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <div class="page-heading">
+            <p class="eyebrow">ADMIN PANEL</p>
+            <h1>Portfolio Dashboard</h1>
+            <p>Manage your personal portfolio information.</p>
+        </div>
+
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <span>Education</span>
+                <strong id="education-count">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>Skills</span>
+                <strong id="skill-count">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>Projects</span>
+                <strong id="project-count">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>Achievements</span>
+                <strong id="achievement-count">0</strong>
+            </div>
+        </div>
+
+        <section class="dashboard-section">
+            <h2>Personal Information</h2>
+            <form id="profile-form" class="dashboard-form">
+                <div class="form-grid">
+                    <div>
+                        <label>Full Name</label>
+                        <input id="profile-name" required>
+                    </div>
+                    <div>
+                        <label>Professional Title</label>
+                        <input id="profile-title" required>
+                    </div>
+                    <div>
+                        <label>Email</label>
+                        <input id="profile-email" type="email" required>
+                    </div>
+                    <div>
+                        <label>Phone</label>
+                        <input id="profile-phone">
+                    </div>
+                    <div>
+                        <label>Location</label>
+                        <input id="profile-location">
+                    </div>
+                    <div>
+                        <label>Profile Photo URL</label>
+                        <input id="profile-photo" placeholder="images/profile.jpg">
+                    </div>
+                </div>
+                <label>About Me</label>
+                <textarea id="profile-about" rows="4"></textarea>
+                <label>Resume PDF URL</label>
+                <input id="profile-resume" placeholder="files/resume.pdf">
+                <button class="btn" type="submit">Save Personal Information</button>
+            </form>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>Education Management</h2>
+            <form id="education-form" class="dashboard-form">
+                <input id="education-course" required placeholder="Course">
+                <input id="education-institution" required placeholder="Institution">
+                <input id="education-year" required placeholder="Year">
+                <input id="education-description" placeholder="Description">
+                <button class="btn" type="submit">Add Education</button>
+            </form>
+            <div id="admin-education-list" class="admin-list"></div>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>Skills Management</h2>
+            <form id="skill-form" class="dashboard-form inline-form">
+                <input id="skill-name" required placeholder="Enter skill name">
+                <button class="btn" type="submit">Add Skill</button>
+            </form>
+            <div id="admin-skill-list" class="admin-list"></div>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>Projects Management</h2>
+            <form id="project-form" class="dashboard-form">
+                <input id="project-title" required placeholder="Project title">
+                <textarea id="project-description" required placeholder="Project description"></textarea>
+                <input id="project-technologies" placeholder="Technologies">
+                <input id="project-link" type="url" placeholder="Project URL (optional)">
+                <button class="btn" type="submit">Add Project</button>
+            </form>
+            <div id="admin-project-list" class="admin-list"></div>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>Achievements Management</h2>
+            <form id="achievement-form" class="dashboard-form">
+                <input id="achievement-title" required placeholder="Achievement title">
+                <textarea id="achievement-description" placeholder="Description"></textarea>
+                <input id="achievement-date" placeholder="Date or year">
+                <button class="btn" type="submit">Add Achievement</button>
+            </form>
+            <div id="admin-achievement-list" class="admin-list"></div>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>Contact Messages</h2>
+            <div id="admin-message-list" class="admin-list"></div>
+        </section>
+
+        <p id="dashboard-status" class="status-message" aria-live="polite"></p>
+    </main>
+
+    <footer>
+        <p>Santhosh GM | Portfolio Administration</p>
+    </footer>
+
+</body>
+</html>
