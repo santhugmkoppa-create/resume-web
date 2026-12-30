@@ -43,9 +43,37 @@ const DEFAULT_PORTFOLIO = {
         { id: 5, name: "C Programming" }
     ],
 
-    projects: [],
+    projects: [
+        {
+            id: 1,
+            title: "Campus Notes Portal",
+            description: "A web portal for students to organize, access and share campus notes and study resources.",
+            technologies: "HTML, CSS, JavaScript",
+            link: "files/projects/campus-notes-sharing.zip"
+        }
+    ],
 
-    achievements: [],
+    achievements: [
+        {
+            id: 1,
+            title: "HTML5 Certificate",
+            description: "Completed \"HTML5 - The Language\" through the Infosys Springboard course.",
+            date: "December 18, 2026",
+            link: "files/certificates/html5-the-language.pdf"
+        },
+        {
+            id: 2,
+            title: "Toc Certificate",
+            description: "Successfully completed the Theory of Computation (TOC) certification.",
+            date: "Certificate"
+        },
+        {
+            id: 3,
+            title: "Workshop",
+            description: "Participated in a technical workshop.",
+            date: "Workshop"
+        }
+    ],
 
     messages: []
 };
@@ -59,14 +87,38 @@ function getPortfolioData() {
         let updated = false;
         const clearSavedProjects = !localStorage.getItem("santhoshProjectsCleared");
         if (clearSavedProjects) {
-            data.projects = [];
+            data.projects = structuredClone(DEFAULT_PORTFOLIO.projects);
             updated = true;
         } else {
             data.projects = data.projects || [];
         }
+        if (!clearSavedProjects) {
+            const campusNotes = data.projects.find(project =>
+                project.title && project.title.toLowerCase().includes("campus notes")
+            );
+            if (!campusNotes) {
+                data.projects.unshift(structuredClone(DEFAULT_PORTFOLIO.projects[0]));
+                updated = true;
+            } else {
+                Object.assign(campusNotes, structuredClone(DEFAULT_PORTFOLIO.projects[0]));
+                updated = true;
+            }
+        }
         if (data.profile && (!data.profile.photo || data.profile.photo === "images/profile.jpg")) {
             data.profile.photo = DEFAULT_PORTFOLIO.profile.photo;
             updated = true;
+        }
+        if (!data.achievements || data.achievements.length === 0) {
+            data.achievements = structuredClone(DEFAULT_PORTFOLIO.achievements);
+            updated = true;
+        } else {
+            const html5 = data.achievements.find(item =>
+                item.title && item.title.toLowerCase().includes("html5")
+            );
+            if (html5) {
+                Object.assign(html5, structuredClone(DEFAULT_PORTFOLIO.achievements[0]));
+                updated = true;
+            }
         }
         if (updated) {
             savePortfolioData(data);

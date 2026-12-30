@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const links = [
             ["Home", "index.html"],
             ["About", "about.html"],
+            ["Skills", "skills.html"],
             ["Projects", "project.html"],
             ["Resume", "resume.html"],
             ["Achievements", "achievements.html"],
@@ -133,9 +134,12 @@ document.addEventListener("DOMContentLoaded", () => {
     renderEducation("resume-education", data.education);
     renderSkills("resume-skills", data.skills);
 
+    // Skills
+    renderSkills("achievement-skills", data.skills);
+    renderSkills("skills-list-page", data.skills);
+
     // Achievements
     const achievementsList = document.getElementById("achievements-list");
-
     if (achievementsList) {
         achievementsList.innerHTML = data.achievements.length
             ? data.achievements.map(item => `
@@ -143,6 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     <p class="eyebrow">${escapeHTML(item.date)}</p>
                     <h2>${escapeHTML(item.title)}</h2>
                     <p>${escapeHTML(item.description)}</p>
+                    ${item.link ? `<a class="text-link" href="${escapeHTML(item.link)}" target="_blank" rel="noopener">View Certificate</a>` : ""}
                 </article>
             `).join("")
             : "<p>No achievements added yet. Check back soon!</p>";
@@ -216,11 +221,19 @@ function renderSkills(id, skills) {
 }
 
 function safeLink(url) {
-    try {
-        const parsed = new URL(url);
-        if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+    const value = String(url ?? "").trim();
+    if (!value) return "";
+
+    if (/^https?:\/\//i.test(value)) {
+        try {
+            const parsed = new URL(value);
             return `<a class="text-link" href="${escapeHTML(parsed.href)}" target="_blank" rel="noopener noreferrer">View Project →</a>`;
-        }
-    } catch (error) {}
+        } catch (error) {}
+    }
+
+    if (/^[a-z0-9_.\/-]+\.(zip|pdf)$/i.test(value)) {
+        return `<a class="text-link" href="${escapeHTML(value)}" target="_blank" rel="noopener noreferrer" download>Download Project →</a>`;
+    }
+
     return "";
 }
